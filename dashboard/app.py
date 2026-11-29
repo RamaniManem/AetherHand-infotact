@@ -299,6 +299,7 @@ else:
 # ALERT TABLE
 # --------------------------------------------------
 
+
 st.subheader("Anomaly Detection Results")
 
 if display_events:
@@ -307,7 +308,7 @@ if display_events:
     required_columns = [
         "timestamp",
         "signal_type",
-        "score",
+        "anomaly_score",
         "status",
     ]
 
@@ -327,6 +328,7 @@ if display_events:
 
 else:
     st.info("No alerts match the selected filters.")
+
 
 
 # --------------------------------------------------
