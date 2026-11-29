@@ -300,6 +300,7 @@ else:
 # --------------------------------------------------
 
 
+
 st.subheader("Anomaly Detection Results")
 
 if display_events:
@@ -320,10 +321,23 @@ if display_events:
 
     dataframe = dataframe[available_columns]
 
+    dataframe = dataframe.rename(columns={
+        "timestamp": "Timestamp",
+        "signal_type": "Signal Type",
+        "anomaly_score": "Anomaly Score",
+        "status": "Status",
+    })
+
     st.dataframe(
         dataframe,
         use_container_width=True,
         hide_index=True,
+        column_config={
+            "Anomaly Score": st.column_config.NumberColumn(
+                "Anomaly Score",
+                format="%.3f",
+            )
+        },
     )
 
 else:
