@@ -1,0 +1,142 @@
+{
+    "RF": {
+        "signal_type": "RF",
+        "threshold": 2.095311999320984,
+        "test_events": 6,
+        "normal_test_events": 2,
+        "anomaly_test_events": 4,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1_score": 0.8,
+        "false_positive_rate": 1.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": [
+            [
+                0,
+                2
+            ],
+            [
+                0,
+                4
+            ]
+        ],
+        "event_predictions": [
+            {
+                "event_id": "EVT-012",
+                "actual": 0,
+                "predicted": 1,
+                "anomaly_score": 2.947878837585449
+            },
+            {
+                "event_id": "EVT-033",
+                "actual": 0,
+                "predicted": 1,
+                "anomaly_score": 2.1425342559814453
+            },
+            {
+                "event_id": "EVT-001",
+                "actual": 1,
+                "predicted": 1,
+                "anomaly_score": 563.3492431640625
+            },
+            {
+                "event_id": "EVT-004",
+                "actual": 1,
+                "predicted": 1,
+                "anomaly_score": 592.1578369140625
+            },
+            {
+                "event_id": "EVT-014",
+                "actual": 1,
+                "predicted": 1,
+                "anomaly_score": 610.25732421875
+            },
+            {
+                "event_id": "EVT-015",
+                "actual": 1,
+                "predicted": 1,
+                "anomaly_score": 584.690185546875
+            }
+        ]
+    },
+    "Acoustic": {
+        "signal_type": "Acoustic",
+        "threshold": 1.507978582382202,
+        "test_events": 9,
+        "normal_test_events": 3,
+        "anomaly_test_events": 6,
+        "accuracy": 0.8888888888888888,
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1_score": 0.9230769230769231,
+        "false_positive_rate": 0.3333333333333333,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": [
+            [
+                2,
+                1
+            ],
+            [
+                0,
+                6
+            ]
+        ],
+        "event_predictions": [
+            {
+                "event_id": "EVT-005",
+                "actual": 0,
+                "predicted": 1,
+                "anomaly_score": 1.7792364358901978
+            },
+            {
+                "event_id": "EVT-030",
+                "actual": 0,
+                "predicted": 0,
+                "anomaly_score": 1.2231134176254272
+            },
+            {
+                "event_id": "EVT-021",
+                "actual": 0,
+                "predicted": 0,
+                "anomaly_score": 1.1270941495895386
+            },
+            {
+                "event_id": "EVT-002",
+                "actual": 1,
+                "predicted": 1,
+                "anomaly_score": 377.7237854003906
+            },
+            {
+                "event_id": "EVT-008",
+                "actual": 1,
+                "predicted": 1,
+                "anomaly_score": 332.7276916503906
+            },
+            {
+                "event_id": "EVT-019",
+                "actual": 1,
+                "predicted": 1,
+                "anomaly_score": 382.96942138671875
+            },
+            {
+                "event_id": "EVT-024",
+                "actual": 1,
+                "predicted": 1,
+                "anomaly_score": 353.4493408203125
+            },
+            {
+                "event_id": "EVT-025",
+                "actual": 1,
+                "predicted": 1,
+                "anomaly_score": 355.04742431640625
+            },
+            {
+                "event_id": "EVT-036",
+                "actual": 1,
+                "predicted": 1,
+                "anomaly_score": 324.58074951171875
+            }
+        ]
+    }
+}
