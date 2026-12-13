@@ -191,4 +191,8 @@ The standalone Module 3 dashboard is functional with synthetic data. Integration
 
 ---
 
+<<<<<<< HEAD
 *Developed as part of the Infotact internship project.*
+=======
+*Developed as part of the Infotact internship project.*
+>>>>>>> origin/Nikhil-M3
