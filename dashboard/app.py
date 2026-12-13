@@ -76,8 +76,6 @@ def generate_simulated_events(number_of_events=12):
 
     for _ in range(number_of_events):
         signal_type = random.choice(["RF", "Acoustic"])
-
-        # Synthetic anomaly score between 0 and 1
         score = random.random()
 
         event = create_alert(
@@ -152,7 +150,7 @@ if not all_events:
 
 
 # --------------------------------------------------
-# SIDEBAR
+# SIDEBAR FILTERS
 # --------------------------------------------------
 
 st.sidebar.title("🛡️ AetherHound")
@@ -173,6 +171,21 @@ severity_mode = st.sidebar.selectbox(
     ["All", "NORMAL", "WARNING", "CRITICAL"],
 )
 
+# NEW FEATURE: MINIMUM ANOMALY SCORE FILTER
+
+minimum_score = st.sidebar.slider(
+    "Minimum Anomaly Score",
+    min_value=0.0,
+    max_value=1.0,
+    value=0.0,
+    step=0.05,
+    help="Display only alerts with an anomaly score at or above this value.",
+)
+
+st.sidebar.caption(
+    f"Showing alerts with a score of {minimum_score:.2f} or higher."
+)
+
 st.sidebar.divider()
 
 if st.sidebar.button(
@@ -181,7 +194,6 @@ if st.sidebar.button(
 ):
     new_events = generate_simulated_events(12)
     append_alerts(new_events)
-
     st.rerun()
 
 st.sidebar.caption(
@@ -211,6 +223,25 @@ else:
         for event in visible_events
         if event.get("status") == severity_mode
     ]
+
+
+# Apply minimum anomaly score filter
+
+def meets_minimum_score(event):
+    """Check whether an alert meets the selected score threshold."""
+
+    try:
+        score = float(event.get("anomaly_score", 0))
+        return score >= minimum_score
+    except (TypeError, ValueError):
+        return False
+
+
+display_events = [
+    event
+    for event in display_events
+    if meets_minimum_score(event)
+]
 
 
 # --------------------------------------------------
@@ -299,8 +330,6 @@ else:
 # ALERT TABLE
 # --------------------------------------------------
 
-
-
 st.subheader("Anomaly Detection Results")
 
 if display_events:
@@ -321,12 +350,14 @@ if display_events:
 
     dataframe = dataframe[available_columns]
 
-    dataframe = dataframe.rename(columns={
-        "timestamp": "Timestamp",
-        "signal_type": "Signal Type",
-        "anomaly_score": "Anomaly Score",
-        "status": "Status",
-    })
+    dataframe = dataframe.rename(
+        columns={
+            "timestamp": "Timestamp",
+            "signal_type": "Signal Type",
+            "anomaly_score": "Anomaly Score",
+            "status": "Status",
+        }
+    )
 
     st.dataframe(
         dataframe,
@@ -342,7 +373,6 @@ if display_events:
 
 else:
     st.info("No alerts match the selected filters.")
-
 
 
 # --------------------------------------------------
