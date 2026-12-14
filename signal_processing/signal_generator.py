@@ -4,12 +4,12 @@ import numpy as np
 
 def generate_rf_signal(
     duration=1.0,
-    sample_rate=1000,
+    sample_rate=200,
     anomaly=False,
-    noise_level=0.08,
+    noise_level=0.12,
     random_state=None,
 ):
-    """Generate a synthetic RF waveform."""
+    """Generate synthetic RF signals matching the training dataset."""
 
     if duration <= 0 or sample_rate <= 0:
         raise ValueError("Duration and sample rate must be positive")
@@ -18,29 +18,43 @@ def generate_rf_signal(
         raise ValueError("Noise level cannot be negative")
 
     rng = np.random.default_rng(random_state)
-    time = np.arange(0, duration, 1 / sample_rate)
 
-    signal = (
-        np.sin(2 * np.pi * 50 * time)
-        + 0.4 * np.sin(2 * np.pi * 120 * time)
+    time = np.arange(
+        0,
+        duration,
+        1 / sample_rate
     )
 
-    if anomaly:
-        signal += 0.8 * np.sin(2 * np.pi * 250 * time)
+    signal = (
+        np.sin(2 * np.pi * 8 * time)
+        + 0.25 * np.sin(2 * np.pi * 16 * time)
+    )
 
-    signal += rng.normal(0, noise_level, len(time))
+    signal += rng.normal(
+        0,
+        noise_level,
+        len(time)
+    )
+
+    # Match training anomaly injection
+    if anomaly:
+        signal[80:121] += rng.uniform(
+            1.5,
+            2.5,
+            size=min(41, len(signal) - 80)
+        )
 
     return time, signal.astype(np.float32)
 
 
 def generate_acoustic_signal(
     duration=1.0,
-    sample_rate=1000,
+    sample_rate=200,
     anomaly=False,
-    noise_level=0.08,
+    noise_level=0.12,
     random_state=None,
 ):
-    """Generate a synthetic acoustic waveform."""
+    """Generate synthetic Acoustic signals matching training data."""
 
     if duration <= 0 or sample_rate <= 0:
         raise ValueError("Duration and sample rate must be positive")
@@ -49,28 +63,51 @@ def generate_acoustic_signal(
         raise ValueError("Noise level cannot be negative")
 
     rng = np.random.default_rng(random_state)
-    time = np.arange(0, duration, 1 / sample_rate)
+
+    time = np.arange(
+        0,
+        duration,
+        1 / sample_rate
+    )
 
     signal = (
-        np.sin(2 * np.pi * 8 * time)
-        + 0.3 * np.sin(2 * np.pi * 20 * time)
+        np.sin(2 * np.pi * 4 * time)
+        + 0.25 * np.sin(2 * np.pi * 8 * time)
+    )
+
+    signal += rng.normal(
+        0,
+        noise_level,
+        len(time)
     )
 
     if anomaly:
-        signal += 0.7 * np.sin(2 * np.pi * 100 * time)
-
-    signal += rng.normal(0, noise_level, len(time))
+        signal[80:121] += rng.uniform(
+            1.5,
+            2.5,
+            size=min(41, len(signal) - 80)
+        )
 
     return time, signal.astype(np.float32)
 
 
 def generate_signal(signal_type, anomaly=False, **kwargs):
-    """Generate an RF or acoustic signal."""
+    """Generate RF or Acoustic signals."""
 
-    if signal_type.lower() == "rf":
-        return generate_rf_signal(anomaly=anomaly, **kwargs)
+    signal_type = signal_type.strip().lower()
 
-    if signal_type.lower() == "acoustic":
-        return generate_acoustic_signal(anomaly=anomaly, **kwargs)
+    if signal_type == "rf":
+        return generate_rf_signal(
+            anomaly=anomaly,
+            **kwargs
+        )
 
-    raise ValueError("Signal type must be 'rf' or 'acoustic'")
+    if signal_type == "acoustic":
+        return generate_acoustic_signal(
+            anomaly=anomaly,
+            **kwargs
+        )
+
+    raise ValueError(
+        "Signal type must be 'rf' or 'acoustic'"
+    )
